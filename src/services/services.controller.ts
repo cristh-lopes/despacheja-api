@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -7,11 +8,20 @@ import {
   ParseIntPipe,
   Patch,
   Post,
+  UploadedFile,
+  UseInterceptors,
 } from '@nestjs/common';
 
 import { ServicesService } from './services.service.js';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { CreateServiceDto } from './dto/create-service.dto.js';
 import { UpdateServiceDto } from './dto/update-service.dto.js';
+
+interface UploadedPdf {
+  buffer: Buffer;
+  mimetype: string;
+  originalname: string;
+}
 
 @Controller('services')
 export class ServicesController {
@@ -40,5 +50,26 @@ export class ServicesController {
   @Delete(':id')
   remove(@Param('id', ParseIntPipe) id: number) {
     return this.servicesService.remove(id);
+  }
+
+  @Post('dae/extract')
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: {
+        fileSize: 10 * 1024 * 1024,
+        files: 1,
+      },
+    }),
+  )
+  extractDae(@UploadedFile() file?: UploadedPdf) {
+    if (!file?.buffer?.length) {
+      throw new BadRequestException('Envie um arquivo PDF no campo "file".');
+    }
+
+    if (file.mimetype !== 'application/pdf') {
+      throw new BadRequestException('O arquivo enviado deve ser um PDF.');
+    }
+
+    return this.servicesService.extractDae(file.buffer);
   }
 }
