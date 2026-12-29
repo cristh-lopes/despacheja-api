@@ -34,5 +34,5 @@ export class UpdateServiceDto {
   @IsString()
   @IsNotEmpty()
   @MaxLength(17)
-  chassis?: string;
+  chassi?: string;
 }
