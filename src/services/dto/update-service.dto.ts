@@ -4,7 +4,18 @@ import {
   IsNotEmpty,
   MaxLength,
   Matches,
+  IsEnum,
 } from 'class-validator';
+
+enum ServiceStatus {
+  DELIVERED = 'DELIVERED',
+  DONE = 'DONE',
+  PENDING = 'PENDING',
+  INSPECTION = 'INSPECTION',
+  REGISTERING = 'REGISTERING',
+  REJECTED = 'REJECTED',
+  STARTED = 'STARTED',
+}
 
 export class UpdateServiceDto {
   @IsOptional()
@@ -35,4 +46,8 @@ export class UpdateServiceDto {
   @IsNotEmpty()
   @MaxLength(17)
   chassi?: string;
+
+  @IsOptional()
+  @IsEnum(ServiceStatus)
+  status?: ServiceStatus;
 }
