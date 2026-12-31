@@ -12,6 +12,41 @@
   "domain": {
     "namespaces": {
       "public": {
+        "enum": {
+          "ServiceStatus": {
+            "codecId": "pg/text@1",
+            "members": [
+              {
+                "name": "DELIVERED",
+                "value": "DELIVERED"
+              },
+              {
+                "name": "DONE",
+                "value": "DONE"
+              },
+              {
+                "name": "PENDING",
+                "value": "PENDING"
+              },
+              {
+                "name": "INSPECTION",
+                "value": "INSPECTION"
+              },
+              {
+                "name": "REGISTERING",
+                "value": "REGISTERING"
+              },
+              {
+                "name": "REJECTED",
+                "value": "REJECTED"
+              },
+              {
+                "name": "STARTED",
+                "value": "STARTED"
+              }
+            ]
+          }
+        },
         "models": {
           "Service": {
             "fields": {
@@ -88,6 +123,19 @@
                   "kind": "scalar"
                 }
               },
+              "status": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                },
+                "valueSet": {
+                  "entityKind": "enum",
+                  "entityName": "ServiceStatus",
+                  "namespaceId": "public",
+                  "plane": "domain"
+                }
+              },
               "updatedAt": {
                 "nullable": false,
                 "type": {
@@ -132,6 +180,9 @@
                 "renavam": {
                   "column": "renavam"
                 },
+                "status": {
+                  "column": "status"
+                },
                 "updatedAt": {
                   "column": "updatedAt"
                 }
@@ -150,6 +201,13 @@
         "entries": {
           "table": {
             "Service": {
+              "checks": [
+                {
+                  "expression": "\"status\" IN ('DELIVERED', 'DONE', 'PENDING', 'INSPECTION', 'REGISTERING', 'REJECTED', 'STARTED')",
+                  "name": "Service_status_check_f3a5c438",
+                  "prefix": "Service_status_check"
+                }
+              ],
               "columns": {
                 "chassi": {
                   "codecId": "pg/text@1",
@@ -212,6 +270,21 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
+                "status": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "default": {
+                    "kind": "literal",
+                    "value": "STARTED"
+                  },
+                  "nullable": false,
+                  "valueSet": {
+                    "entityKind": "valueSet",
+                    "entityName": "ServiceStatus",
+                    "namespaceId": "public",
+                    "plane": "storage"
+                  }
+                },
                 "updatedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
@@ -230,13 +303,27 @@
               },
               "uniques": []
             }
+          },
+          "valueSet": {
+            "ServiceStatus": {
+              "kind": "valueSet",
+              "values": [
+                "DELIVERED",
+                "DONE",
+                "PENDING",
+                "INSPECTION",
+                "REGISTERING",
+                "REJECTED",
+                "STARTED"
+              ]
+            }
           }
         },
         "id": "public",
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "4d2699f28c396159a9b61e6423190eabe66c9b75c6c20106f4f81140f10d76d6"
+    "storageHash": "c1d8bc7453b6fcec599ae251c545bc4cc8b32885ff78d1ec0f93b0d2f4fd0a50"
   },
   "execution": {
     "executionHash": "41b8d8bdcb753bea7a5b13640dcdc4b742e3ccdf759ffef6d2ad6af848fa2208",

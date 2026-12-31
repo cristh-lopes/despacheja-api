@@ -49,7 +49,7 @@ export class ServicesService {
   async findAll() {
     return this.prisma.db.orm.public.Service.orderBy((service) =>
       service.createdAt.desc(),
-    ).select('id', 'fullName', 'document', 'plate', 'renavam', 'chassi', 'daeName', 'createdAt', 'updatedAt',).all();
+    ).select('id', 'fullName', 'document', 'plate', 'renavam', 'chassi', 'daeName', 'status', 'createdAt', 'updatedAt').all();
   }
 
   // READ ONE

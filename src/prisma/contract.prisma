@@ -5,16 +5,27 @@ capabilities {
   +postgresDriver
 }
 
+enum ServiceStatus {
+  DELIVERED    // ENTREGUE
+  DONE         // PRONTO
+  PENDING      // AGUARDANDO RESPOSTA DO DETRAN
+  INSPECTION   // AGUARDANDO VISTORIA
+  REGISTERING  // AGUARDANDO EMPLACAMENTO
+  REJECTED     // RETORNOU
+  STARTED      // INICIADO
+}
+
 model Service {
-  id Int @id @default(autoincrement())
-  fullName String
-  document String
-  plate String
-  renavam String
-  chassi String
+  id        Int      @id @default(autoincrement())
+  fullName  String
+  document  String
+  plate     String
+  renavam   String
+  chassi    String
   dae       Bytes?
   daeName   String?
   daeType   String?
+  status    ServiceStatus @default(STARTED)
   createdAt DateTime @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }

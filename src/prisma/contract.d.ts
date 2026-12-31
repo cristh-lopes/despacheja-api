@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'4d2699f28c396159a9b61e6423190eabe66c9b75c6c20106f4f81140f10d76d6'>;
+  StorageHashBase<'c1d8bc7453b6fcec599ae251c545bc4cc8b32885ff78d1ec0f93b0d2f4fd0a50'>;
 export type ExecutionHash =
   ExecutionHashBase<'41b8d8bdcb753bea7a5b13640dcdc4b742e3ccdf759ffef6d2ad6af848fa2208'>;
 export type ProfileHash =
@@ -290,7 +290,32 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
   : Encoded;
 type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 
-type FieldTypeOverrides = {};
+type FieldTypeOverrides = {
+  readonly public: {
+    readonly models: {
+      readonly Service: {
+        readonly status: {
+          readonly output:
+            | 'DELIVERED'
+            | 'DONE'
+            | 'PENDING'
+            | 'INSPECTION'
+            | 'REGISTERING'
+            | 'REJECTED'
+            | 'STARTED';
+          readonly input:
+            | 'DELIVERED'
+            | 'DONE'
+            | 'PENDING'
+            | 'INSPECTION'
+            | 'REGISTERING'
+            | 'REJECTED'
+            | 'STARTED';
+        };
+      };
+    };
+  };
+};
 export type FieldOutputTypes = FieldTypesFromDomain<
   ContractBase['domain']['namespaces'],
   CodecTypes,
@@ -307,7 +332,18 @@ export type FieldInputTypes = FieldTypesFromDomain<
   'input',
   ContractBase['storage']['namespaces']
 >;
-type ColumnTypeOverrides = {};
+type ColumnTypeOverrides = {
+  readonly public: {
+    readonly Service: {
+      readonly status: {
+        readonly output:
+          'DELIVERED' | 'DONE' | 'PENDING' | 'INSPECTION' | 'REGISTERING' | 'REJECTED' | 'STARTED';
+        readonly input:
+          'DELIVERED' | 'DONE' | 'PENDING' | 'INSPECTION' | 'REGISTERING' | 'REJECTED' | 'STARTED';
+      };
+    };
+  };
+};
 export type StorageColumnTypes = ColumnTypesFromStorage<
   ContractBase['storage'],
   CodecTypes,
@@ -335,6 +371,7 @@ export namespace Models {
     id: FieldOutputTypes['public']['Service']['id'];
     plate: FieldOutputTypes['public']['Service']['plate'];
     renavam: FieldOutputTypes['public']['Service']['renavam'];
+    status: FieldOutputTypes['public']['Service']['status'];
     updatedAt: FieldOutputTypes['public']['Service']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
@@ -432,6 +469,16 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'STARTED'>;
+                  };
+                  readonly many: false;
+                };
                 readonly updatedAt: {
                   readonly dataType: 'pg/timestamptz';
                   readonly codecId: 'pg/timestamptz-date@1';
@@ -444,6 +491,20 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [];
               foreignKeys: readonly [];
+            };
+          };
+          readonly valueSet: {
+            readonly ServiceStatus: {
+              readonly kind: 'valueSet';
+              readonly values: readonly [
+                'DELIVERED',
+                'DONE',
+                'PENDING',
+                'INSPECTION',
+                'REGISTERING',
+                'REJECTED',
+                'STARTED',
+              ];
             };
           };
         };
@@ -508,6 +569,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly updatedAt: {
                 readonly nullable: false;
                 readonly type: {
@@ -532,10 +597,36 @@ type ContractBase = Omit<
                 readonly id: { readonly column: 'id' };
                 readonly plate: { readonly column: 'plate' };
                 readonly renavam: { readonly column: 'renavam' };
+                readonly status: { readonly column: 'status' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };
             };
           };
+        };
+        readonly enum: {
+          readonly ServiceStatus: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'DELIVERED'; readonly value: 'DELIVERED' },
+              { readonly name: 'DONE'; readonly value: 'DONE' },
+              { readonly name: 'PENDING'; readonly value: 'PENDING' },
+              { readonly name: 'INSPECTION'; readonly value: 'INSPECTION' },
+              { readonly name: 'REGISTERING'; readonly value: 'REGISTERING' },
+              { readonly name: 'REJECTED'; readonly value: 'REJECTED' },
+              { readonly name: 'STARTED'; readonly value: 'STARTED' },
+            ];
+          };
+        };
+        readonly enumMemberTypes?: {
+          readonly ServiceStatus: readonly [
+            { readonly name: 'DELIVERED'; readonly value: 'DELIVERED' },
+            { readonly name: 'DONE'; readonly value: 'DONE' },
+            { readonly name: 'PENDING'; readonly value: 'PENDING' },
+            { readonly name: 'INSPECTION'; readonly value: 'INSPECTION' },
+            { readonly name: 'REGISTERING'; readonly value: 'REGISTERING' },
+            { readonly name: 'REJECTED'; readonly value: 'REJECTED' },
+            { readonly name: 'STARTED'; readonly value: 'STARTED' },
+          ];
         };
       };
     };
