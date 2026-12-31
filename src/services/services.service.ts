@@ -19,17 +19,29 @@ export interface DaeExtractedData {
   chassi: string;
 }
 
+export interface UploadedFile {
+  fieldname: string;
+  originalname: string;
+  encoding: string;
+  mimetype: string;
+  size: number;
+  buffer: Buffer;
+}
+
 @Injectable()
 export class ServicesService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma: PrismaService) { }
 
-  async create(dto: CreateServiceDto) {
+  async create(dto: CreateServiceDto, file?: UploadedFile) {
     return this.prisma.db.orm.public.Service.create({
       fullName: dto.fullName,
       document: dto.document,
       plate: dto.plate,
       renavam: dto.renavam,
       chassi: dto.chassi,
+      dae: file ? new Uint8Array(file.buffer) : undefined,
+      daeName: file?.originalname,
+      daeType: file?.mimetype,
     });
   }
 

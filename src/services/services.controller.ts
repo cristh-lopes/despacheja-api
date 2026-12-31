@@ -12,7 +12,7 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 
-import { ServicesService } from './services.service.js';
+import { ServicesService, type UploadedFile as UploadedFileType } from './services.service.js';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { CreateServiceDto } from './dto/create-service.dto.js';
 import { UpdateServiceDto } from './dto/update-service.dto.js';
@@ -25,11 +25,30 @@ interface UploadedPdf {
 
 @Controller('services')
 export class ServicesController {
-  constructor(private readonly servicesService: ServicesService) {}
+  constructor(private readonly servicesService: ServicesService) { }
 
   @Post()
-  create(@Body() dto: CreateServiceDto) {
-    return this.servicesService.create(dto);
+  @UseInterceptors(
+    FileInterceptor('dae', {
+      limits: {
+        fileSize: 10 * 1024 * 1024, // 10 MB
+      },
+    }),
+  )
+  create(
+    @Body() dto: CreateServiceDto,
+    @UploadedFile() file?: UploadedFileType,
+  ) {
+    if (file) {
+      if (
+        file.mimetype !== 'application/pdf' ||
+        !file.buffer.subarray(0, 5).equals(Buffer.from('%PDF-'))
+      ) {
+        throw new BadRequestException('O arquivo DAE deve ser um PDF válido.');
+      }
+    }
+
+    return this.servicesService.create(dto, file);
   }
 
   @Get()
