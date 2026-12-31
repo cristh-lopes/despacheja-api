@@ -15,6 +15,14 @@ enum ServiceStatus {
   STARTED      // INICIADO
 }
 
+enum ServiceType {
+  CRVREISSUANCE       // SEGUNDA VIA DE CRV
+  ATPVECANCELLATION   // CANCELAMENTO DE ATPVE
+  OWNERSHIPTRANSFER   // TRANSFERENCIA DE PROPRIEDADE
+  FIRSTREGISTRATION   // PRIMEIRO EMPLACAMENTO
+  DATAAMENDMENT       // ALTERACAO DE DADOS
+}
+
 model Service {
   id        Int      @id @default(autoincrement())
   fullName  String
@@ -26,6 +34,32 @@ model Service {
   daeName   String?
   daeType   String?
   status    ServiceStatus @default(STARTED)
+  type      ServiceType @default(OWNERSHIPTRANSFER)
   createdAt DateTime @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
+}
+
+enum ParameterType {
+  INTEGER 
+  DECIMAL 
+  STRING  
+  LINK    
+  BOOLEAN 
+}
+
+enum ParameterStatus {
+  ACTIVE
+  INACTIVE
+}
+
+model Parameter {
+  id        Int             @id @default(autoincrement())
+  key       String
+  value     String
+  type      ParameterType   @default(STRING)
+  status    ParameterStatus @default(ACTIVE)
+  createdAt DateTime        @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+
+  @@index([key, status])
 }
