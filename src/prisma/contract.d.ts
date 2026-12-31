@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'6d77d5d36b7c04d43643b364dc318d1a5cf2156958c3f6daf6ef1bb32a63add5'>;
+  StorageHashBase<'4d2699f28c396159a9b61e6423190eabe66c9b75c6c20106f4f81140f10d76d6'>;
 export type ExecutionHash =
   ExecutionHashBase<'41b8d8bdcb753bea7a5b13640dcdc4b742e3ccdf759ffef6d2ad6af848fa2208'>;
 export type ProfileHash =
@@ -327,8 +327,10 @@ export namespace Models {
   export type public_Service = {
     chassi: FieldOutputTypes['public']['Service']['chassi'];
     createdAt: FieldOutputTypes['public']['Service']['createdAt'];
+    dae: FieldOutputTypes['public']['Service']['dae'];
+    daeName: FieldOutputTypes['public']['Service']['daeName'];
+    daeType: FieldOutputTypes['public']['Service']['daeType'];
     document: FieldOutputTypes['public']['Service']['document'];
-    fileId: FieldOutputTypes['public']['Service']['fileId'];
     fullName: FieldOutputTypes['public']['Service']['fullName'];
     id: FieldOutputTypes['public']['Service']['id'];
     plate: FieldOutputTypes['public']['Service']['plate'];
@@ -378,16 +380,28 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
+                readonly dae: {
+                  readonly dataType: 'pg/bytea';
+                  readonly codecId: 'pg/bytea@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly daeName: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly daeType: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
                 readonly document: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly fileId: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly fullName: {
@@ -462,13 +476,21 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
+              readonly dae: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/bytea@1' };
+              };
+              readonly daeName: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly daeType: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly document: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly fileId: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly fullName: {
                 readonly nullable: false;
@@ -502,8 +524,10 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly chassi: { readonly column: 'chassi' };
                 readonly createdAt: { readonly column: 'createdAt' };
+                readonly dae: { readonly column: 'dae' };
+                readonly daeName: { readonly column: 'daeName' };
+                readonly daeType: { readonly column: 'daeType' };
                 readonly document: { readonly column: 'document' };
-                readonly fileId: { readonly column: 'fileId' };
                 readonly fullName: { readonly column: 'fullName' };
                 readonly id: { readonly column: 'id' };
                 readonly plate: { readonly column: 'plate' };

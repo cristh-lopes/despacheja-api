@@ -12,7 +12,9 @@ model Service {
   plate String
   renavam String
   chassi String
-  fileId Int?
+  dae       Bytes?
+  daeName   String?
+  daeType   String?
   createdAt DateTime @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 }

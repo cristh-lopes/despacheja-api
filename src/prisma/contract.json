@@ -32,17 +32,31 @@
                   }
                 }
               },
-              "document": {
-                "nullable": false,
+              "dae": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/bytea@1",
+                  "kind": "scalar"
+                }
+              },
+              "daeName": {
+                "nullable": true,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
-              "fileId": {
+              "daeType": {
                 "nullable": true,
                 "type": {
-                  "codecId": "pg/int4@1",
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "document": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
                   "kind": "scalar"
                 }
               },
@@ -94,11 +108,17 @@
                 "createdAt": {
                   "column": "createdAt"
                 },
+                "dae": {
+                  "column": "dae"
+                },
+                "daeName": {
+                  "column": "daeName"
+                },
+                "daeType": {
+                  "column": "daeType"
+                },
                 "document": {
                   "column": "document"
-                },
-                "fileId": {
-                  "column": "fileId"
                 },
                 "fullName": {
                   "column": "fullName"
@@ -148,15 +168,25 @@
                     "precision": 3
                   }
                 },
+                "dae": {
+                  "codecId": "pg/bytea@1",
+                  "dataType": "pg/bytea",
+                  "nullable": true
+                },
+                "daeName": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "daeType": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
                 "document": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
-                },
-                "fileId": {
-                  "codecId": "pg/int4@1",
-                  "dataType": "pg/int4",
-                  "nullable": true
                 },
                 "fullName": {
                   "codecId": "pg/text@1",
@@ -206,7 +236,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "6d77d5d36b7c04d43643b364dc318d1a5cf2156958c3f6daf6ef1bb32a63add5"
+    "storageHash": "4d2699f28c396159a9b61e6423190eabe66c9b75c6c20106f4f81140f10d76d6"
   },
   "execution": {
     "executionHash": "41b8d8bdcb753bea7a5b13640dcdc4b742e3ccdf759ffef6d2ad6af848fa2208",
