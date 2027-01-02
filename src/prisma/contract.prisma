@@ -1,30 +1,29 @@
 // use prisma-8
-
 capabilities {
   +postgres18
   +postgresDriver
 }
 
 enum ServiceStatus {
-  DELIVERED    // ENTREGUE
-  DONE         // PRONTO
-  PENDING      // AGUARDANDO RESPOSTA DO DETRAN
-  INSPECTION   // AGUARDANDO VISTORIA
-  REGISTERING  // AGUARDANDO EMPLACAMENTO
-  REJECTED     // RETORNOU
-  STARTED      // INICIADO
+  DELIVERED // ENTREGUE
+  DONE // PRONTO
+  PENDING // AGUARDANDO RESPOSTA DO DETRAN
+  INSPECTION // AGUARDANDO VISTORIA
+  REGISTERING // AGUARDANDO EMPLACAMENTO
+  REJECTED // RETORNOU
+  STARTED // INICIADO
 }
 
 enum ServiceType {
-  CRVREISSUANCE       // SEGUNDA VIA DE CRV
-  ATPVECANCELLATION   // CANCELAMENTO DE ATPVE
-  OWNERSHIPTRANSFER   // TRANSFERENCIA DE PROPRIEDADE
-  FIRSTREGISTRATION   // PRIMEIRO EMPLACAMENTO
-  DATAAMENDMENT       // ALTERACAO DE DADOS
+  CRVREISSUANCE // SEGUNDA VIA DE CRV
+  ATPVECANCELLATION // CANCELAMENTO DE ATPVE
+  OWNERSHIPTRANSFER // TRANSFERENCIA DE PROPRIEDADE
+  FIRSTREGISTRATION // PRIMEIRO EMPLACAMENTO
+  DATAAMENDMENT // ALTERACAO DE DADOS
 }
 
 model Service {
-  id        Int      @id @default(autoincrement())
+  id        Int                @id @default(autoincrement())
   fullName  String
   document  String
   plate     String
@@ -33,18 +32,20 @@ model Service {
   dae       Bytes?
   daeName   String?
   daeType   String?
-  status    ServiceStatus @default(STARTED)
-  type      ServiceType @default(OWNERSHIPTRANSFER)
-  createdAt DateTime @default(now()) @onCreate(now())
+  status    ServiceStatus      @default(STARTED)
+  type      ServiceType        @default(OWNERSHIPTRANSFER)
+  createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
+
+  expenses  Expense[]
 }
 
 enum ParameterType {
-  INTEGER 
-  DECIMAL 
-  STRING  
-  LINK    
-  BOOLEAN 
+  INTEGER
+  DECIMAL
+  STRING
+  LINK
+  BOOLEAN
 }
 
 enum ParameterStatus {
@@ -53,13 +54,28 @@ enum ParameterStatus {
 }
 
 model Parameter {
-  id        Int             @id @default(autoincrement())
+  id        Int                @id @default(autoincrement())
   key       String
   value     String
-  type      ParameterType   @default(STRING)
-  status    ParameterStatus @default(ACTIVE)
-  createdAt DateTime        @default(now()) @onCreate(now())
+  type      ParameterType      @default(STRING)
+  status    ParameterStatus    @default(ACTIVE)
+  createdAt DateTime           @default(now()) @onCreate(now())
   updatedAt temporal.UpdatedAt
 
   @@index([key, status])
+}
+
+model Expense {
+  id          Int                     @id @default(autoincrement())
+  description String
+  amount      NumericBigNumber(12, 2)
+  date        DateTime                @default(now())
+
+  serviceId   Int?
+  service     Service?                @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+
+  createdAt   DateTime                @default(now()) @onCreate(now())
+  updatedAt   temporal.UpdatedAt
+
+  @@index([serviceId])
 }
